@@ -23,8 +23,6 @@ const Team = lazy(() => import("@/components/sections/Team"));
 const SpaceCTA = lazy(() => import("@/components/sections/SpaceCTA"));
 const ContactModal = lazy(() => import("@/components/ui/ContactModal"));
 
-const INTRO_SESSION_KEY = "waliliens:intro-seen";
-
 function SectionFallback() {
   return <div className="min-h-[40vh] bg-[#02060A]" aria-hidden="true" />;
 }
@@ -32,23 +30,10 @@ function SectionFallback() {
 export default function Home() {
   const [contactOpen, setContactOpen] = useState(false);
   const [contactService, setContactService] = useState<string>();
-  const [loaded, setLoaded] = useState(() => {
-    if (typeof window === "undefined") return false;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return true;
-    try {
-      return window.sessionStorage.getItem(INTRO_SESSION_KEY) === "1";
-    } catch {
-      return false;
-    }
-  });
+  const [loaded, setLoaded] = useState(false);
 
   const finishIntro = useCallback(() => {
     setLoaded(true);
-    try {
-      window.sessionStorage.setItem(INTRO_SESSION_KEY, "1");
-    } catch {
-      // Storage can be unavailable in hardened/private browser modes.
-    }
   }, []);
 
   useEffect(() => {
