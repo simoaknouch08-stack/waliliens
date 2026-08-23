@@ -1,0 +1,398 @@
+/*
+ * WALILIENS — Cinematic Dark Luxury
+ * Palette: bg #02060A · navy #04111B · dark blue #071A28 · cyan #00D9FF · electric #00BFFF · white #F3F7FA · muted #8A9AA8
+ * Typo: Space Grotesk (display, uppercase, wide tracking) + Manrope (body)
+ * Rules: restrained cyan, deep blacks, generous negative space, slow intentional motion.
+ */
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root,
+.dark {
+  --radius: 0.25rem;
+  --background: #02060a;
+  --foreground: #f3f7fa;
+  --card: #04111b;
+  --card-foreground: #f3f7fa;
+  --popover: #04111b;
+  --popover-foreground: #f3f7fa;
+  --primary: #00d9ff;
+  --primary-foreground: #02060a;
+  --secondary: #071a28;
+  --secondary-foreground: #f3f7fa;
+  --muted: #071a28;
+  --muted-foreground: #8a9aa8;
+  --accent: #00bfff;
+  --accent-foreground: #02060a;
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: rgba(243, 247, 250, 0.08);
+  --input: rgba(243, 247, 250, 0.12);
+  --ring: rgba(0, 217, 255, 0.45);
+  --chart-1: #00d9ff;
+  --chart-2: #00bfff;
+  --chart-3: #8a9aa8;
+  --chart-4: #04111b;
+  --chart-5: #071a28;
+  --sidebar: #04111b;
+  --sidebar-foreground: #f3f7fa;
+  --sidebar-primary: #00d9ff;
+  --sidebar-primary-foreground: #02060a;
+  --sidebar-accent: #071a28;
+  --sidebar-accent-foreground: #f3f7fa;
+  --sidebar-border: rgba(243, 247, 250, 0.08);
+  --sidebar-ring: rgba(0, 217, 255, 0.45);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html,
+  body {
+    background: #02060a;
+    color: #f3f7fa;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  [type="button"]:not(:disabled),
+  [type="submit"]:not(:disabled),
+  [type="reset"]:not(:disabled),
+  a[href],
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled),
+  input[type="radio"]:not(:disabled) {
+    @apply cursor-pointer;
+  }
+  ::selection {
+    background: rgba(0, 217, 255, 0.25);
+    color: #f3f7fa;
+  }
+}
+
+@layer components {
+  .container {
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .flex {
+    min-height: 0;
+    min-width: 0;
+  }
+  @media (min-width: 640px) {
+    .container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+      max-width: 1280px;
+    }
+  }
+}
+
+/* Display typography */
+.font-display {
+  font-family: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Section number style */
+.w-section-num {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.35em;
+  color: #8a9aa8;
+}
+
+/* Kicker label (small cyan uppercase) */
+.w-kicker {
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: #00d9ff;
+}
+
+/* Headline */
+.w-title {
+  font-family: "Space Grotesk", sans-serif;
+  text-transform: uppercase;
+  line-height: 1.08;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+/* ---- Fluid motion tokens ---- */
+/* One easing for every entrance / hover / exit so motion feels uniform.
+   cubic-bezier(0.23, 1, 0.32, 1) ≈ GSAP quart.out — decelerates gently. */
+:root {
+  --w-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --w-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --w-hover-duration: 0.4s;
+}
+
+/* Premium cinematic logo reveal */
+.w-intro {
+  clip-path: inset(0 0 0 0);
+  transition:
+    clip-path 780ms var(--w-ease-in-out),
+    opacity 520ms ease-out,
+    transform 780ms var(--w-ease-in-out);
+  will-change: clip-path, opacity, transform;
+}
+
+.w-intro--exiting {
+  clip-path: inset(49.9% 0 49.9% 0);
+  opacity: 0;
+  transform: scale(1.018);
+}
+
+.w-intro-bloom {
+  background:
+    linear-gradient(180deg, rgba(0, 217, 255, 0.025), transparent 36%, rgba(0, 191, 255, 0.02)),
+    radial-gradient(circle at 50% 48%, rgba(0, 217, 255, 0.17), transparent 34%);
+  opacity: 0;
+}
+
+.w-intro[data-entered="true"] .w-intro-bloom {
+  animation: w-intro-bloom 2400ms var(--w-ease-out) both;
+}
+
+.w-intro-logo {
+  display: block;
+  opacity: 0;
+  transform: scale(0.92);
+  filter: blur(12px) brightness(0.5);
+  will-change: opacity, transform, filter;
+}
+
+.w-intro[data-entered="true"] .w-intro-logo {
+  animation: w-intro-logo 2400ms var(--w-ease-out) both;
+}
+
+.w-intro-scan {
+  position: absolute;
+  inset: 0 auto 0 -65%;
+  width: 42%;
+  transform: skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(168, 255, 249, 0.32), transparent);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.w-intro[data-entered="true"] .w-intro-scan {
+  animation: w-intro-scan 1800ms ease-in-out 700ms both;
+}
+
+.w-intro-word {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.w-intro[data-entered="true"] .w-intro-word {
+  animation: w-intro-text 700ms var(--w-ease-out) 300ms both;
+}
+
+.w-intro-line {
+  transform: scaleX(0);
+}
+
+.w-intro[data-entered="true"] .w-intro-line {
+  animation: w-intro-line 1000ms var(--w-ease-out) 300ms both;
+}
+
+@keyframes w-intro-logo {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: blur(12px) brightness(0.5);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(0.985);
+    filter: blur(4px) brightness(1.2) drop-shadow(0 0 40px rgba(45, 241, 224, 0.6));
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0) brightness(1) drop-shadow(0 0 28px rgba(45, 241, 224, 0.45));
+  }
+}
+
+@keyframes w-intro-scan {
+  0% {
+    left: -65%;
+    opacity: 0;
+  }
+  22% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    left: 125%;
+    opacity: 0;
+  }
+}
+
+@keyframes w-intro-text {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes w-intro-line {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes w-intro-bloom {
+  0% {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  45% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0.72;
+    transform: scale(1.08);
+  }
+}
+
+/* Glass card */
+.w-glass {
+  background: linear-gradient(
+    160deg,
+    rgba(7, 26, 40, 0.55),
+    rgba(2, 6, 10, 0.72)
+  );
+  border: 1px solid rgba(0, 217, 255, 0.14);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  transition:
+    transform var(--w-hover-duration) var(--w-ease-out),
+    box-shadow var(--w-hover-duration) var(--w-ease-out),
+    border-color var(--w-hover-duration) var(--w-ease-out);
+  will-change: transform;
+}
+
+/* Buttons / links: soft press feedback + gentle hover */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href] {
+  transition:
+    transform 0.2s var(--w-ease-out),
+    background-color 0.25s var(--w-ease-out),
+    border-color 0.25s var(--w-ease-out),
+    box-shadow 0.25s var(--w-ease-out),
+    color 0.25s var(--w-ease-out);
+}
+button:active,
+[role="button"]:active {
+  transform: scale(0.97);
+}
+
+/* Cyan text glow (restrained) */
+.w-glow {
+  text-shadow: 0 0 24px rgba(0, 217, 255, 0.35);
+}
+
+/* Film grain overlay */
+.w-grain {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom cursor (desktop only, hidden on touch) */
+@media (pointer: fine) {
+  body.w-cursor-enabled {
+    cursor: none;
+  }
+  body.w-cursor-enabled a,
+  body.w-cursor-enabled button,
+  body.w-cursor-enabled [role="button"],
+  body.w-cursor-enabled input {
+    cursor: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .w-custom-cursor {
+    display: none !important;
+  }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .w-motion * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #02060a;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 217, 255, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 217, 255, 0.45);
+}

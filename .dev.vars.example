@@ -1,0 +1,13 @@
+# Local Worker settings only. Copy this file to .dev.vars.
+ENVIRONMENT=development
+DEV_DISABLE_TURNSTILE=true
+SITE_URL=http://localhost:5173
+CONTACT_TO_EMAIL=waliliens.ai@gmail.com
+CONTACT_FROM_EMAIL=WALILIENS <contact@example.com>
+
+# Local-only secrets. Never commit real production values.
+TURNSTILE_SECRET_KEY=
+RESEND_API_KEY=
+ADMIN_PASSWORD_HASH=
+ADMIN_SESSION_SECRET=
+RATE_LIMIT_SALT=

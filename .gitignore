@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.dist-backup/
+.wrangler/
+.devserver/
+.dev.vars
+.env
+.env.*
+!.env.example
+!.dev.vars.example
+*.log
+*.tgz
+.tmp-ffmpeg/
+
+.vercel
